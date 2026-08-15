@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroGuard | Emergency SOS & UAV Aerial Surveillance Mobile App</title>
+
+  <!-- Meta & SEO -->
+  <meta name="description" content="AeroGuard is a location-based emergency SOS safety app integrated with real-time autonomous UAV drone surveillance, DIGIPIN location sharing, and AI vision response.">
+  <meta name="keywords" content="AeroGuard, Emergency SOS App, UAV Surveillance, DIGIPIN, AI Detection, Police 112, Hospital 108, Drone Safety">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="AeroGuard Mobile Safety & UAV Surveillance">
+  <meta property="og:description" content="One-tap Emergency SOS, DIGIPIN location sharing, and autonomous drone surveillance.">
+  <meta property="og:type" content="website">
+
+  <!-- Stylesheets & Fonts -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="app-theme-dark">
+
+  <!-- APP SHELL / MOBILE CONTAINER -->
+  <div class="app-container">
+
+    <!-- TOP MOBILE APP BAR -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="app-brand-logo">
+          <i class="fa-solid fa-shield-cat"></i>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">AERO<span>GUARD</span></span>
+          <span class="brand-tag">SAFETY & UAV SURVEILLANCE</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- Connectivity Simulator Switcher -->
+        <button class="status-badge status-online" id="networkModeBtn" title="Click to toggle Network Mode (Online / Offline)">
+          <span class="dot"></span> <span id="networkModeText">ONLINE (4G/5G)</span>
+        </button>
+
+        <!-- User Role Switcher -->
+        <button class="user-profile-badge" id="userRoleBtn" title="Switch User / Security Operator Role">
+          <i class="fa-solid fa-user-shield"></i> <span id="userRoleText">USER MODE</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- OFFLINE MODE BANNER (Hidden by default) -->
+    <div class="offline-alert-banner" id="offlineBanner" style="display: none;">
+      <i class="fa-solid fa-wifi-slash"></i>
+      <span>OFFLINE MODE ACTIVE — Emergency SOS will send via direct SMS / Call & save locally for auto-sync.</span>
+    </div>
+
+    <!-- MAIN APP SCREEN VIEWS CONTAINER -->
+    <main class="app-main-content">
+
+      <!-- ========================================== -->
+      <!-- VIEW 1: HOME DASHBOARD (EVERY PROBLEM BUTTON) -->
+      <!-- ========================================== -->
+      <section class="app-view active" id="view-dashboard">
+        
+        <!-- PROMINENT ONE-TAP SOS BUTTON CARD -->
+        <div class="sos-master-card">
+          <div class="sos-pulse-ring"></div>
+          <button class="sos-main-trigger-btn" id="sosMainTriggerBtn">
+            <div class="sos-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="sos-label">EMERGENCY SOS</div>
+            <div class="sos-sublabel">PRESS OR TAP FOR 1-SEC TO ALERT</div>
+          </button>
+
+          <div class="sos-quick-telemetry">
+            <div class="quick-chip"><i class="fa-solid fa-location-dot"></i> <span id="dashLatBtn">28.9192° N, 79.9724° E</span></div>
+            <div class="quick-chip"><i class="fa-solid fa-hashtag"></i> DIGIPIN: <strong id="dashDigipinCode">262-308-KHT</strong></div>
+          </div>
+        </div>
+
+        <!-- DASHBOARD PROBLEM CATEGORY HEADER -->
+        <div class="section-title-bar">
+          <h3><i class="fa-solid fa-grid-2"></i> Dedicated Emergency & Safety Controls</h3>
+          <span class="badge-count">12 Actions</span>
+        </div>
+
+        <!-- DEDICATED PROBLEM BUTTONS GRID (12 Action Buttons) -->
+        <div class="action-buttons-grid">
+          
+          <!-- 1. One-Tap SOS Alert -->
+          <button class="action-card card-red" id="btnActionSos">
+            <div class="card-icon"><i class="fa-solid fa-bell"></i></div>
+            <div class="card-info">
+              <h4>Instant SOS Dispatch</h4>
+              <p>Broadcast alert to trusted contacts & drone team</p>
+            </div>
+            <i class="fa-solid fa-chevron-right card-arrow"></i>
+          </button>
+
+          <!-- 2. Share DIGIPIN Location -->
+          <button class="action-card card-cyan" id="btnActionDigipin">
+            <div class="card-icon"><i class="fa-solid fa-map-pin"></i></div>
+            <div class="card-info">
+              <h4>DIGIPIN Geo-Share</h4>
+              <p>Share 4m x 4m encoded location PIN</p>
+            </div>
+            <i class="fa-solid fa-chevron-right card-arrow"></i>
+          </button>
+
+          <!-- 3. Offline Call / SMS -->
+          <button class="action-card card-orange" id="btnActionOffline">
+            <div class="card-icon"><i class="fa-solid fa-phone-slash"></i></div>
+            <div class="card-info">
+              <h4>Offline SMS / Call</h4>
+              <p>Fallback emergency dispatch without internet</p>
+            </div>
+            <i class="fa-solid fa-chevron-right card-arrow"></i>
+          </button>
+
+          <!-- 4. Trusted Contacts -->
+          <button class="action-card card-emerald" id="btnActionContacts">
+            <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+            <div class="card-info">
+              <h4>Trusted Contacts</h4>
+              <p>Alert family & send test emergency notifications</p>
+            </div>
+            <i class="fa-solid fa-chevron-right card-arrow"></i>
+          </button>
+
+          <!-- 5. Nearby Helpers Network -->
+          <button class="action-card card-purple" id="btnActionHelpers">
+            <div class="card-icon"><i class="fa-solid fa-hand-holding-hand"></i></div>
+            <div class="card-info">
+              <h4>Nearby Community Helpers</h4>
+              <p>Connect with opted-in responders in 2km</p>
+            </div>
+            <i class="fa-solid fa-chevron-right card-arrow"></i>
+          </button>
+
+          <!-- 6. Police Stations (112) -->
+          <button class="action-card card-blue" id="btnActionPolice">
+            <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="card-info">
+              <h4>Police Precincts (112)</h4>
+              <p>Find nearest police station & tap to call</p>
+            </div>
+            <i class="fa-solid fa-chevron-right card-arrow"></i>
+          </button>
+
+          <!-- 7. Hospitals & Trauma (108) -->
+          <button class="action-card card-emerald" id="btnActionHospital">
+            <div class="card-icon"><i class="fa-solid fa-hospital"></i></div>
+            <div class="card-info">
+              <h4>Hospitals & Medical (108)</h4>
+              <p>24/7 Trauma centers & ambulance dispatch</p>
+            </div>
+            <i class="fa-solid fa-chevron-right card-arrow"></i>
+          </button>
+
+          <!-- 8. Fire & Rescue (101) -->
+          <button class="action-card card-orange" id="btnActionFire">
+            <div class="card-icon"><i class="fa-solid fa-fire-extinguisher"></i></div>
+            <div class="card-info">
+              <h4>Fire & Rescue (101)</h4>
+              <p>Nearest fire brigade station & hotline</p>
+            </div>
+            <i class="fa-solid fa-chevron-right card-arrow"></i>
+          </button>
+
+          <!-- 9. 24/7 Pharmacies -->
+          <button class="action-card card-cyan" id="btnActionPharmacy">
+            <div class="card-icon"><i class="fa-solid fa-pills"></i></div>
+            <div class="card-info">
+              <h4>24/7 Pharmacies</h4>
+              <p>Emergency medical stores & first aid</p>
+            </div>
+            <i class="fa-solid fa-chevron-right card-arrow"></i>
+          </button>
+
+          <!-- 10. Live UAV Drone Feed -->
+          <button class="action-card card-red" id="btnActionUavFeed">
+            <div class="card-icon"><i class="fa-solid fa-drone"></i></div>
+            <div class="card-info">
+              <h4>UAV Drone Live Feed</h4>
+              <p>Aerial video stream & flight telemetry</p>
+            </div>
+            <i class="fa-solid fa-chevron-right card-arrow"></i>
+          </button>
+
+          <!-- 11. AI Vision Alerts -->
+          <button class="action-card card-purple" id="btnActionAiVision">
+            <div class="card-icon"><i class="fa-solid fa-eye"></i></div>
+            <div class="card-info">
+              <h4>AI Computer Vision</h4>
+              <p>YOLOv8 person, vehicle & motion detection</p>
+            </div>
+            <i class="fa-solid fa-chevron-right card-arrow"></i>
+          </button>
+
+          <!-- 12. Security Operator Control -->
+          <button class="action-card card-gold" id="btnActionOperator">
+            <div class="card-icon"><i class="fa-solid fa-sliders"></i></div>
+            <div class="card-info">
+              <h4>Drone Mission Control</h4>
+              <p>Authorized drone dispatch & flight mode</p>
+            </div>
+            <i class="fa-solid fa-chevron-right card-arrow"></i>
+          </button>
+
+        </div>
+
+        <!-- RECENT ACTIVITY EVENT STREAM -->
+        <div class="activity-log-card">
+          <div class="card-header">
+            <h4><i class="fa-solid fa-clock-rotate-left"></i> System Activity Log</h4>
+            <span class="pill-status pill-green"><span class="dot"></span> WEBSOCKET CONNECTED</span>
+          </div>
+          <div class="log-stream-box" id="dashLogStream">
+            <div class="log-item">[13:37:01] System Initialization nominal — AeroGuard Node online</div>
+            <div class="log-item">[13:37:03] GPS Position Locked: 28.9192° N, 79.9724° E (DIGIPIN: 262-308-KHT)</div>
+            <div class="log-item">[13:37:10] Multirotor UAV-01 Telemetry Stream established @ 60 FPS</div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================== -->
+      <!-- VIEW 2: MAP & NEARBY EMERGENCY SERVICES -->
+      <!-- ========================================== -->
+      <section class="app-view" id="view-map">
+        <div class="view-header">
+          <h2><i class="fa-solid fa-map-location-dot"></i> Emergency Services & Map</h2>
+          <p>Locate nearby police, medical facilities, fire stations & community responders.</p>
+        </div>
+
+        <!-- MAP CANVAS HUD CONTAINER -->
+        <div class="interactive-map-card">
+          <div class="map-hud-overlay">
+            <span class="pill-status pill-blue"><i class="fa-solid fa-crosshairs"></i> MAPPLS GEOSPATIAL RADAR</span>
+            <span class="pill-status pill-orange"><i class="fa-solid fa-compass"></i> DIGIPIN: 262-308-KHT</span>
+          </div>
+          <canvas id="interactiveMapCanvas"></canvas>
+          <div class="map-controls">
+            <button class="map-btn" id="mapCenterBtn" title="Center User Location"><i class="fa-solid fa-location-crosshairs"></i> My Location</button>
+            <button class="map-btn" id="mapLayerBtn" title="Toggle Hybrid/Terrain"><i class="fa-solid fa-layer-group"></i> Layer</button>
+          </div>
+        </div>
+
+        <!-- CATEGORY FILTER PILLS -->
+        <div class="filter-pills-bar">
+          <button class="filter-pill active" data-filter="all"><i class="fa-solid fa-border-all"></i> All Services</button>
+          <button class="filter-pill" data-filter="police"><i class="fa-solid fa-shield-halved"></i> Police (112)</button>
+          <button class="filter-pill" data-filter="hospital"><i class="fa-solid fa-hospital"></i> Hospitals (108)</button>
+          <button class="filter-pill" data-filter="fire"><i class="fa-solid fa-fire-extinguisher"></i> Fire (101)</button>
+          <button class="filter-pill" data-filter="pharmacy"><i class="fa-solid fa-pills"></i> Pharmacies</button>
+        </div>
+
+        <!-- DIRECTORY CARDS LIST -->
+        <div class="directory-cards-list" id="directoryList">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- VIEW 3: LIVE UAV TELEMETRY & AI VISION STREAM -->
+      <!-- ========================================== -->
+      <section class="app-view" id="view-uav">
+        <div class="view-header">
+          <h2><i class="fa-solid fa-drone"></i> Live UAV Surveillance Stream</h2>
+          <p>Real-time HD aerial camera feed & automated YOLOv8 computer vision detection.</p>
+        </div>
+
+        <!-- VIDEO STREAM CARD -->
+        <div class="uav-stream-container">
+          <div class="stream-hud-header">
+            <span class="pill-status pill-green"><span class="dot"></span> RTSP LIVE STREAM 1080P</span>
+            <span class="pill-status pill-orange" id="uavFlightModeBadge">MODE: AUTO-PATROL</span>
+          </div>
+
+          <canvas id="uavVideoCanvas"></canvas>
+
+          <!-- AI VISION BOUNDING BOX TOGGLE BAR -->
+          <div class="ai-toggles-bar">
+            <span class="ai-toggle-label"><i class="fa-solid fa-eye"></i> AI Target Detector:</span>
+            <label class="ai-check-btn active">
+              <input type="checkbox" id="chkAiPerson" checked>
+              <span><i class="fa-solid fa-user-check"></i> Persons</span>
+            </label>
+            <label class="ai-check-btn active">
+              <input type="checkbox" id="chkAiVehicle" checked>
+              <span><i class="fa-solid fa-car"></i> Vehicles</span>
+            </label>
+            <label class="ai-check-btn active">
+              <input type="checkbox" id="chkAiMotion" checked>
+              <span><i class="fa-solid fa-triangle-exclamation"></i> Threat Motion</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- TELEMETRY HUD GAUGE GRID -->
+        <div class="telemetry-grid">
+          
+          <div class="telemetry-tile">
+            <div class="tile-header">BATTERY LEVEL</div>
+            <div class="tile-value text-orange" id="telemetryBattery">84%</div>
+            <div class="progress-bar-track"><div class="progress-bar-fill bg-orange" id="telemetryBatteryFill" style="width: 84%;"></div></div>
+          </div>
+
+          <div class="telemetry-tile">
+            <div class="tile-header">ALTITUDE</div>
+            <div class="tile-value text-cyan" id="telemetryAltitude">120 m</div>
+            <div class="progress-bar-track"><div class="progress-bar-fill bg-cyan" style="width: 60%;"></div></div>
+          </div>
+
+          <div class="telemetry-tile">
+            <div class="tile-header">FLIGHT SPEED</div>
+            <div class="tile-value text-emerald" id="telemetrySpeed">14.2 km/h</div>
+            <div class="progress-bar-track"><div class="progress-bar-fill bg-emerald" style="width: 45%;"></div></div>
+          </div>
+
+          <div class="telemetry-tile">
+            <div class="tile-header">GPS SATELLITES</div>
+            <div class="tile-value text-purple" id="telemetrySatellites">14 Locked</div>
+            <div class="progress-bar-track"><div class="progress-bar-fill bg-purple" style="width: 90%;"></div></div>
+          </div>
+
+        </div>
+
+        <!-- FLIGHT MODE COMMAND SELECTOR -->
+        <div class="card-panel">
+          <h4><i class="fa-solid fa-gamepad"></i> Flight Control Override</h4>
+          <div class="control-btn-group">
+            <button class="btn btn-outline active" id="btnModeAuto"><i class="fa-solid fa-route"></i> AUTO-PATROL</button>
+            <button class="btn btn-outline" id="btnModeHover"><i class="fa-solid fa-hand"></i> HOVER POSITION</button>
+            <button class="btn btn-outline" id="btnModeRth"><i class="fa-solid fa-house-signal"></i> RETURN TO HOME (RTH)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- VIEW 4: TRUSTED CONTACTS & COMMUNITY HELPERS -->
+      <!-- ========================================== -->
+      <section class="app-view" id="view-contacts">
+        <div class="view-header">
+          <h2><i class="fa-solid fa-users"></i> Contacts & Community Helpers</h2>
+          <p>Manage family emergency contacts and connect with opted-in nearby helpers.</p>
+        </div>
+
+        <!-- TRUSTED CONTACTS MANAGEMENT -->
+        <div class="card-panel">
+          <div class="panel-header">
+            <h3><i class="fa-solid fa-user-shield"></i> Trusted Emergency Contacts</h3>
+            <button class="btn btn-sm btn-orange" id="btnAddContactBtn"><i class="fa-solid fa-plus"></i> Add Contact</button>
+          </div>
+          
+          <div class="contacts-list" id="trustedContactsList">
+            <!-- Populated dynamically -->
+          </div>
+
+          <button class="btn btn-emergency btn-block" id="btnBroadcastTestContact" style="margin-top: 1rem;">
+            <i class="fa-solid fa-paper-plane"></i> SEND TEST SOS ALERT TO CONTACTS
+          </button>
+        </div>
+
+        <!-- NEARBY HELPERS NETWORK TOGGLE -->
+        <div class="card-panel" style="margin-top: 1.5rem;">
+          <div class="panel-header">
+            <h3><i class="fa-solid fa-hand-holding-hand"></i> Nearby Helper Network (Community)</h3>
+            <label class="toggle-switch">
+              <input type="checkbox" id="toggleHelperOptIn">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">
+            Opt-in as a community helper to receive distress alerts from users within 2km radius.
+          </p>
+
+          <div class="pill-status pill-green" id="helperOptInStatus">
+            <span class="dot"></span> OPT-IN STATUS: OFF (Enable to receive nearby emergency requests)
+          </div>
+
+          <div class="helpers-nearby-list" id="helpersNearbyList" style="margin-top: 1rem;">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- VIEW 5: SECURITY OPERATOR MISSION CONTROL -->
+      <!-- ========================================== -->
+      <section class="app-view" id="view-operator">
+        <div class="view-header">
+          <h2><i class="fa-solid fa-sliders"></i> Security Operator Drone Mission Control</h2>
+          <p>Authorized personnel command station for UAV surveillance dispatch and telemetry management.</p>
+        </div>
+
+        <!-- PRE-FLIGHT CHECKLIST CARD -->
+        <div class="card-panel">
+          <h3><i class="fa-solid fa-list-check"></i> Pre-Flight Operational Checklist</h3>
+          <div class="checklist-grid">
+            <div class="check-item check-pass"><i class="fa-solid fa-circle-check"></i> Satellite Lock (14 Satellites)</div>
+            <div class="check-item check-pass"><i class="fa-solid fa-circle-check"></i> Battery Capacity OK (84%)</div>
+            <div class="check-item check-pass"><i class="fa-solid fa-circle-check"></i> Telemetry 5.8GHz Link (98%)</div>
+            <div class="check-item check-pass"><i class="fa-solid fa-circle-check"></i> Weather Nominal (Wind: 8 km/h)</div>
+            <div class="check-item check-pass"><i class="fa-solid fa-circle-check"></i> Airspace Permission Granted</div>
+            <div class="check-item check-pass"><i class="fa-solid fa-circle-check"></i> AI YOLO Vision Engine Loaded</div>
+          </div>
+        </div>
+
+        <!-- MISSION INITIATION FORM -->
+        <div class="card-panel" style="margin-top: 1.5rem;">
+          <h3><i class="fa-solid fa-plane-circle-check"></i> Initiate Drone Surveillance Mission</h3>
+          
+          <div class="form-group">
+            <label>Select Multirotor UAV Unit:</label>
+            <select id="opDroneSelect" class="form-select">
+              <option value="UAV-01">AeroGuard UAV-01 (Quad-Rotor HD Optical)</option>
+              <option value="UAV-02">AeroGuard UAV-02 (Hexa-Rotor Thermal Infrared)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Surveillance Mission Type:</label>
+            <select id="opMissionType" class="form-select">
+              <option value="SOS_DISPATCH">Emergency SOS Incident Dispatch</option>
+              <option value="AREA_PATROL">Perimeter Safety Area Patrol</option>
+              <option value="CROWD_MONITOR">Crowd & Traffic Density Monitor</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Target Sector DIGIPIN Code:</label>
+            <input type="text" id="opDigipinInput" class="form-input" value="262-308-KHT">
+          </div>
+
+          <button class="btn btn-orange btn-block" id="btnLaunchDroneMission" style="padding: 1rem; font-size: 1.05rem;">
+            <i class="fa-solid fa-paper-plane-launch"></i> LAUNCH UAV SURVEILLANCE MISSION
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FIXED MOBILE BOTTOM NAVIGATION BAR -->
+    <nav class="app-bottom-nav">
+      <button class="nav-tab active" data-target="view-dashboard">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </button>
+
+      <button class="nav-tab" data-target="view-map">
+        <i class="fa-solid fa-map-location-dot"></i>
+        <span>Services</span>
+      </button>
+
+      <button class="nav-tab nav-tab-sos" id="navTabSos">
+        <div class="nav-sos-btn">
+          <i class="fa-solid fa-bell"></i>
+        </div>
+        <span>SOS</span>
+      </button>
+
+      <button class="nav-tab" data-target="view-uav">
+        <i class="fa-solid fa-drone"></i>
+        <span>Drone Feed</span>
+      </button>
+
+      <button class="nav-tab" data-target="view-contacts">
+        <i class="fa-solid fa-users"></i>
+        <span>Contacts</span>
+      </button>
+
+      <button class="nav-tab" data-target="view-operator">
+        <i class="fa-solid fa-sliders"></i>
+        <span>Operator</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 1: ACTIVE EMERGENCY SOS DISPATCH MODAL -->
+  <!-- ========================================== -->
+  <div class="app-modal-overlay" id="modalSosActive">
+    <div class="app-modal-card modal-sos-card">
+      <div class="modal-siren-wrapper">
+        <i class="fa-solid fa-triangle-exclamation siren-icon"></i>
+      </div>
+
+      <span class="pill-status pill-red"><span class="dot"></span> EMERGENCY INCIDENT LIVE</span>
+      <h2 style="color: var(--accent-red); margin: 0.5rem 0;">EMERGENCY SOS ACTIVATED</h2>
+      <p style="font-size: 0.9rem; color: var(--text-secondary);">
+        Emergency broadcast sent to AeroGuard Command Center, trusted contacts & nearby helpers.
+      </p>
+
+      <div class="sos-incident-details">
+        <div class="detail-row"><span>INCIDENT ID:</span> <strong class="text-orange" id="modalIncidentId">INC-8942-AG</strong></div>
+        <div class="detail-row"><span>DIGIPIN CODE:</span> <strong class="text-cyan">262-308-KHT</strong></div>
+        <div class="detail-row"><span>GPS COORDINATES:</span> <strong class="text-cyan">28.9192° N, 79.9724° E</strong></div>
+        <div class="detail-row"><span>DRONE DISPATCH:</span> <strong class="text-emerald" id="modalDroneStatus">UAV-01 DISPATCHED (ETA: 02m 15s)</strong></div>
+      </div>
+
+      <div class="sos-progress-timeline">
+        <div class="timeline-step step-done"><i class="fa-solid fa-circle-check"></i> SOS Broadcasted</div>
+        <div class="timeline-step step-done"><i class="fa-solid fa-circle-check"></i> Contacts Alerted</div>
+        <div class="timeline-step step-active"><i class="fa-solid fa-drone"></i> Drone Flight En Route</div>
+        <div class="timeline-step step-pending"><i class="fa-solid fa-shield"></i> Responder Arrived</div>
+      </div>
+
+      <div class="modal-action-btns">
+        <a href="tel:112" class="btn btn-emergency btn-block"><i class="fa-solid fa-phone"></i> CALL EMERGENCY 112 DIRECTLY</a>
+        <button class="btn btn-outline btn-block" id="btnCloseSosModal">DISMISS MODAL VIEW</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 2: DIGIPIN LOCATION DETAILS MODAL -->
+  <!-- ========================================== -->
+  <div class="app-modal-overlay" id="modalDigipin">
+    <div class="app-modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-map-pin text-cyan"></i> DIGIPIN Geo-Spatial Code</h3>
+        <button class="close-modal-btn" id="btnCloseDigipinModal">&times;</button>
+      </div>
+      <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">
+        DIGIPIN is a standardized 4m x 4m high-precision location encoding system for first-responders.
+      </p>
+
+      <div class="digipin-display-box">
+        <div class="digipin-code-text" id="modalDigipinCodeDisplay">262-308-KHT</div>
+        <button class="btn btn-sm btn-cyan" id="btnCopyDigipin"><i class="fa-solid fa-copy"></i> Copy Code</button>
+      </div>
+
+      <div class="detail-box" style="margin-top: 1rem;">
+        <div><strong>Latitude:</strong> 28.919204° N</div>
+        <div><strong>Longitude:</strong> 79.972418° E</div>
+        <div><strong>Accuracy:</strong> &lt; 4 meters</div>
+        <div><strong>Provider:</strong> Mappls Geospatial Engine</div>
+      </div>
+
+      <button class="btn btn-orange btn-block" id="btnShareDigipinSms" style="margin-top: 1.2rem;">
+        <i class="fa-solid fa-comment-sms"></i> Share DIGIPIN via SMS
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- MODAL 3: ADD TRUSTED CONTACT MODAL -->
+  <!-- ========================================== -->
+  <div class="app-modal-overlay" id="modalAddContact">
+    <div class="app-modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-user-plus text-emerald"></i> Add Trusted Contact</h3>
+        <button class="close-modal-btn" id="btnCloseAddContactModal">&times;</button>
+      </div>
+
+      <form id="addContactForm" style="margin-top: 1rem;">
+        <div class="form-group">
+          <label>Contact Full Name:</label>
+          <input type="text" id="contactNameInput" class="form-input" placeholder="e.g. Rahul Sharma" required>
+        </div>
+
+        <div class="form-group">
+          <label>Mobile Phone Number:</label>
+          <input type="tel" id="contactPhoneInput" class="form-input" placeholder="e.g. +91 98765 43210" required>
+        </div>
+
+        <div class="form-group">
+          <label>Relationship:</label>
+          <select id="contactRelationInput" class="form-select">
+            <option value="Family">Family Member</option>
+            <option value="Friend">Friend</option>
+            <option value="Neighbor">Neighbor</option>
+            <option value="Work">Colleague</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-emerald btn-block" style="margin-top: 1rem;">
+          <i class="fa-solid fa-floppy-disk"></i> SAVE CONTACT
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
